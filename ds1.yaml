@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata: 
+  name: ds1
+spec:
+  selector:
+    matchLabels:
+      app: ds1
+  template:
+    metadata:
+      labels:
+        app: ds1
+    spec:
+      containers:
+        - name: c1
+          image: nginx
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "100m"
