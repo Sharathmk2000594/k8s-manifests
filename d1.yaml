@@ -3,7 +3,12 @@ kind: Deployment
 metadata: 
   name: d1
 spec:
-  replicas: 5
+  replicas: 3
+  strategy: 
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
     matchLabels:
       app: d1
@@ -14,7 +19,7 @@ spec:
     spec:
       containers:
         - name: c1
-          image: nginx
+          image: nginx:1.25
           ports:
             - containerPort: 80
           resources:
